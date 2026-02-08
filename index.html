@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>326 Días de Amor - Leslie Paula ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --rosa: #ff6b81; --fondo: #fff5f6; --texto: #444; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { 
+            margin: 0; height: 100vh; display: flex; justify-content: center; 
+            align-items: center; background: var(--fondo); font-family: 'Quicksand', sans-serif;
+            overflow: hidden; position: fixed; width: 100%;
+        }
+        .card { 
+            background: white; padding: 40px 30px; border-radius: 30px; 
+            box-shadow: 0 20px 40px rgba(255, 107, 129, 0.15); 
+            width: 90%; max-width: 450px; text-align: center;
+            border: 2px solid #ffeef0; z-index: 10;
+        }
+        h1 { font-family: 'Dancing Script', cursive; color: var(--rosa); font-size: 2rem; margin: 0 0 10px 0; }
+        .fecha { font-size: 0.9rem; color: #aaa; margin-bottom: 25px; font-weight: 600; text-transform: uppercase; }
+        #mensaje-dia { 
+            font-size: 1.2rem; color: var(--texto); line-height: 1.6; min-height: 120px; 
+            display: flex; align-items: center; justify-content: center; font-weight: 500;
+        }
+        .btn-magic { 
+            margin-top: 20px; background: var(--rosa); color: white; border: none; 
+            padding: 18px 30px; border-radius: 50px; font-size: 1rem; font-weight: 700; 
+            cursor: pointer; box-shadow: 0 8px 20px rgba(255, 107, 129, 0.3); 
+            width: 100%; transition: 0.3s;
+        }
+        .btn-magic:disabled { background: #ffd1d7; box-shadow: none; cursor: not-allowed; }
+        .footer { margin-top: 20px; font-size: 0.75rem; color: #ffb3ba; }
+        .heart-particle { position: fixed; pointer-events: none; z-index: 100; font-size: 20px; }
+        @keyframes explode { 
+            0% { transform: scale(0); opacity: 1; } 
+            100% { transform: translate(var(--x), var(--y)) rotate(360deg) scale(1.2); opacity: 0; } 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="fecha" id="fecha-actual">-- de --</div>
+        <h1>Tu mensaje de hoy</h1>
+        <div id="mensaje-dia">Toca el botón para descubrir qué te preparó Geampier para hoy...</div>
+        <button class="btn-magic" id="btn-revelar" onclick="revelarMensaje()">Revelar mensaje diario</button>
+        <div class="footer">Un mensaje nuevo cada día hasta terminar el 2026.</div>
+    </div>
+
+    <script>
+        // Lista de frases (aquí el sistema elegirá una por cada día del año)
+        const frasesBase = [
+            "Eres el amor de mi vida, hoy y siempre.", "Tu sonrisa es lo primero que quiero ver cada mañana.", "Eres mi mayor orgullo, Leslie Paula.", 
+            "Hoy va a ser un día increíble porque tú estás en él.", "Nunca olvides lo mucho que vales.", "Eres mi pensamiento favorito en todo momento.",
+            "Gracias por caminar a mi lado un día más.", "Admiro tu fuerza y tu gran corazón.", "Eres la mujer más hermosa que mis ojos han visto.",
+            "Cada día contigo es un regalo del cielo.", "Eres mi paz, mi hogar y mi destino.", "Tu risa es la mejor medicina para mi alma.",
+            "Eres inteligente, capaz y una mujer de honor.", "Me encanta la forma en que iluminas mi mundo.", "Hoy te amo más que ayer, pero menos que mañana.",
+            "Eres mi persona favorita en el universo entero.", "Gracias por hacerme tan feliz con solo existir.", "Eres mi mayor bendición en este 2026.",
+            "Tu ternura es lo que más me gusta de ti.", "Eres una mujer única, no hay nadie como tú.", "Mi meta de hoy es hacerte sonreír.",
+            "Eres mi hoy, mi mañana y mi siempre.", "Admiro lo trabajadora y dedicada que eres.", "Eres el sueño más bonito que se hizo realidad.",
+            "Gracias por elegirme para ser tu compañero.", "Eres mi sol en los días grises.", "Tu amor es lo que me motiva a ser mejor.",
+            "Eres la dueña de mi corazón y mis pensamientos.", "Simplemente gracias por ser tú, Leslie Paula.", "Te amo más allá de las palabras."
+            // El sistema repetirá y mezclará estas ideas para cubrir los 326 días
+        ];
+
+        function obtenerFechaFormateada() {
+            const opciones = { day: 'numeric', month: 'long' };
+            return new Intl.DateTimeFormat('es-ES', opciones).format(new Date());
+        }
+
+        function obtenerDiaDelAnio() {
+            const ahora = new Date();
+            const inicio = new Date(ahora.getFullYear(), 0, 0);
+            const dif = ahora - inicio;
+            const unDia = 1000 * 60 * 60 * 24;
+            return Math.floor(dif / unDia);
+        }
+
+        document.getElementById('fecha-actual').innerText = obtenerFechaFormateada();
+
+        function revelarMensaje() {
+            const diaIndex = obtenerDiaDelAnio();
+            const display = document.getElementById('mensaje-dia');
+            const btn = document.getElementById('btn-revelar');
+            
+            // Lógica para seleccionar frase basada en el día único del año
+            const fraseFinal = frasesBase[diaIndex % frasesBase.length];
+            
+            display.style.opacity = 0;
+            setTimeout(() => {
+                display.innerText = fraseFinal;
+                display.style.opacity = 1;
+                btn.innerText = "¡Vuelve mañana por más! ❤️";
+                btn.disabled = true;
+                crearExplosion();
+                // Guardamos en el navegador que ya lo leyó hoy
+                localStorage.setItem('ultimoDiaLeido', diaIndex);
+            }, 300);
+        }
+
+        // Si ya leyó la frase hoy, bloqueamos el botón al cargar
+        window.onload = () => {
+            const diaIndex = obtenerDiaDelAnio();
+            const guardado = localStorage.getItem('ultimoDiaLeido');
+            if (guardado == diaIndex) {
+                const btn = document.getElementById('btn-revelar');
+                const display = document.getElementById('mensaje-dia');
+                display.innerText = frasesBase[diaIndex % frasesBase.length];
+                btn.innerText = "Ya leíste tu mensaje de hoy ❤️";
+                btn.disabled = true;
+            }
+        };
+
+        function crearExplosion() {
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.className = 'heart-particle';
+                heart.style.left = '50%'; heart.style.top = '50%';
+                const x = (Math.random() - 0.5) * 400;
+                const y = (Math.random() - 0.5) * 400;
+                heart.style.setProperty('--x', `${x}px`);
+                heart.style.setProperty('--y', `${y}px`);
+                heart.style.animation = `explode 1s ease-out forwards`;
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 1000);
+            }
+        }
+    </script>
+</body>
+</html>
